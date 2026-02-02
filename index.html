@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffd1dc, #ffb6c1, #ffc0cb);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    /* Floating background hearts */
+    .bg-heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 18px;
+        animation: floatUp linear forwards;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .container {
+        position: relative;
+        z-index: 5;
+        background: rgba(255,255,255,0.45);
+        backdrop-filter: blur(10px);
+        border-radius: 25px;
+        padding: 25px 20px 35px;
+        width: 90%;
+        max-width: 600px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(255,105,180,0.35);
+    }
+
+    .gif {
+        width: 220px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        color: #b03060;
+        font-size: clamp(32px, 5vw, 50px);
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 80px;
+    }
+
+    button {
+        padding: 12px 32px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        z-index: 10;
+    }
+
+    #yesBtn {
+        background: #ff5fa2;
+        color: white;
+        margin-right: 20px;
+    }
+
+    #noBtn {
+        background: #f3a6bb;
+        color: white;
+        position: absolute;
+        left: 55%;
+        top: 0;
+    }
+
+    .final {
+        display: none;
+        text-align: center;
+    }
+
+    .final h1 {
+        font-size: clamp(26px, 4vw, 36px);
+        margin-bottom: 15px;
+    }
+
+    .love-line {
+        font-size: 24px;
+        margin-top: 10px;
+        color: #b03060;
+        font-weight: 600;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
+<div class="container" id="mainScreen">
+    <img class="gif"
+         src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+         alt="Teddy proposing with rose">
+
+    <h1>
+        HEY ROOH!!<br>
+        WILL YOU BE MY VALENTINE....?? 💖
+    </h1>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yesBtn">YES</button>
+        <button id="noBtn">NO</button>
+    </div>
+</div>
+
+<!-- SECOND SCREEN -->
+<div class="container final" id="finalScreen">
+    <h1>
+        Some loves don’t begin with promises…<br>
+        They begin with a single yes that changes everything 💘
+    </h1>
+
+    <p class="love-line">I LOVE YOU RUCHIKA JII ❤️</p>
+    <p class="love-line">Meet me on the 14th of February… just like this 💖</p>
+</div>
+
+<script>
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "bg-heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 14 + Math.random() * 20 + "px";
+    heart.style.animationDuration = 5 + Math.random() * 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}, 400);
+
+/* NO button runs away */
+const noBtn = document.getElementById("noBtn");
+const area = document.getElementById("buttonArea");
+
+function moveNoButton() {
+    const maxX = area.clientWidth - noBtn.offsetWidth;
+    const maxY = area.clientHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+/* Heart explosion on YES */
+function heartExplosion(x, y) {
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "fixed";
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+        heart.style.fontSize = "20px";
+        heart.style.pointerEvents = "none";
+        heart.style.transition = "transform 0.8s ease, opacity 0.8s ease";
+        document.body.appendChild(heart);
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 60;
+
+        requestAnimationFrame(() => {
+            heart.style.transform =
+                `translate(${Math.cos(angle) * distance}px,
+                           ${Math.sin(angle) * distance}px)`;
+            heart.style.opacity = "0";
+        });
+
+        setTimeout(() => heart.remove(), 800);
+    }
+}
+
+/* YES button action */
+document.getElementById("yesBtn").addEventListener("click", (e) => {
+    heartExplosion(e.clientX, e.clientY);
+    setTimeout(() => {
+        document.getElementById("mainScreen").style.display = "none";
+        document.getElementById("finalScreen").style.display = "block";
+    }, 600);
+});
+</script>
+
+</body>
+</html>
